@@ -1,0 +1,57 @@
+\documentclass{article}
+
+% page layout and typesetting
+\usepackage[letterpaper, textwidth=5.0in, textheight=9.0in]{geometry}
+\addtolength{\topmargin}{0.2in}
+\usepackage{setspace}
+\setstretch{1.08}
+\sloppy\sloppypar\raggedbottom\frenchspacing
+\pagestyle{myheadings}
+\markright{\sffamily Hogg / Reconstructing spectral imaging from \textsl{Gaia} transit images}
+\renewcommand{\paragraph}[1]{\par\medskip\noindent{\textbf{#1}}~---}
+\newcommand{\sectionname}{Section}
+\newcommand{\secref}[1]{\sectionname~\ref{#1}}
+
+% mathematics
+\usepackage{amsmath}
+\newcommand{\dd}{\mathrm{d}}
+\usepackage{mathrsfs} 
+\newcommand{\set}{\mathscr{S}}
+
+\title{\bfseries Causal approaches to \textsl{Gaia} DR4 data}
+\author{Hogg for Bernhard}
+\date{2026 August}
+
+\begin{document}
+\maketitle
+
+\paragraph{tl;dr}
+On 2026 December 2, one of the largest public data releases in history will be delivered by the ESA \textsl{Gaia} Mission.
+This data release includes time-domain astrometric, imaging, and spectroscopic data on more than two billion stars.
+The spacecraft works in a drift-scanning and precessing mode, such that each point on the sky is observed $>100$ times, at different ``scan angles.''
+Each stellar object is analyzed under the assumption that it is an isolated, unresolved point source; if this assumption is wrong, the scan angle will predict time-domain data properties; if this is assumption is correct, the scan angle will predict nothing about the data.
+Here we set up this problem, and suggest some approaches for looking at this problem, in the face of other real time-domain data dependencies that might be confounding.
+A good, publicly released data product related to this project would be of enormous value to the astronomical community.
+Everything produced for DR4 will be improved enormously at the (far-future) DR5, because DR5 will double the time baseline.
+
+\section{Introduction}\label{sec:intro}
+ESA \textsl{Gaia} scans the sky in a continous drift-scanning mode.
+For the purposes of this paper, what \textsl{Gaia} produces is one-dimensional images $y_i$ of the sky, at a set of ``epochs'' or times $t_i$.
+Each one-dimensional image is a projection---with a finite and known one-dimensional projection kernel or operator---of a patch of the two-dimensional sky at some ``scan angle'' $\psi_i$.
+Each one-dimensional image is centered on, and referenced to, a fiducial point $(\alpha_i,\delta_i)$ on the sky (that is, in celestial coordinates).
+This fiducial point $(\alpha_i,\delta_i)$ is near (or close to being ``centered on'') a particular star $j_i$, where $j_i$ is an integer or name ranging over billions of stars.
+
+Now consider the set of epochs $i\in \set_J$ where $\set_J$ is the set of all $i$ such that $j_i = J$.
+That is, consider all the data relevant to one particular star $J$.
+Fundamentally, we are going to ask what aspects of the images $y_i$ with $i\in \set_J$ can be predicted by, or depend on, each of the housekeeping data or features $t_i$, $\psi_i$, $\alpha_i$, and $\delta_i$.
+
+For many \textsl{Gaia} science cases, it is important to understand the answer to one very simple question:
+Is the target star $J$ an isolated star, or are there nearby (in a celestial sense) companions or background sources?
+Since the astrophysical sources move and vary, and have finite parallax, single stars have expected dependences on $t_i$, $\psi_i$, $\alpha_i$, and $\delta_i$.
+Departures from these expected dependencies can indicate many things; one of the most important is whether the star is an isolated point source.
+We draw this out below.
+
+\section{Causal structure}\label{sec:causal}
+
+
+\end{document}
