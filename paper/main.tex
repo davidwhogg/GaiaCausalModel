@@ -47,11 +47,38 @@ Fundamentally, we are going to ask what aspects of the images $y_i$ with $i\in \
 
 For many \textsl{Gaia} science cases, it is important to understand the answer to one very simple question:
 Is the target star $J$ an isolated star, or are there nearby (in a celestial sense) companions or background sources?
-Since the astrophysical sources move and vary, and have finite parallax, single stars have expected dependences on $t_i$, $\psi_i$, $\alpha_i$, and $\delta_i$.
-Departures from these expected dependencies can indicate many things; one of the most important is whether the star is an isolated point source.
+Since the astrophysical sources move and vary, and have finite parallax, data on single stars are expected to depend on $t_i$, $\psi_i$, $\alpha_i$, and $\delta_i$ in certain rigid ways.
+If there are residual calibration or hardware issues, the properties of the data might depend on CCD number, the field of view (since the spacecraft superimposes two fields of view), or across-scan position within the fields of view.
+Departures from these expected relationships between the data and the housekeeping data---some of which come from the properties of the star, and some of which come from the properties of the hardware--can indicate many things; one of the most important is whether the star is an isolated point source.
 We draw this out below.
 
 \section{Causal structure}\label{sec:causal}
+On human timescales, an isolated star at finite distance from us, observed from an observation point (like an Earth observatory, or \textsl{Gaia}) that is orbiting the Sun, will appear to move on a spiral path projected onto the sky.
+The path is spiral because, at finite distance, the parallactic position of the star orbits around a fictitious point that itself is moving on the celestial sphere because the Solar System and the star have some finite relative velocity.
+That is, in addition to a position $(\alpha,\delta)$ on the celestial sphere, any isolated, finite-distance star will also have a finite parallax $\varpi$ and a finite angular velocity $(\mu_\alpha, \mu_\delta) = \dd(\alpha,\delta)/\dd t$.
 
+At every epoch $t_i$, the position of the star at observation $i$ can be written as
+\begin{align}
+    \alpha'_i &= \alpha_j + \left.\frac{\dd{\alpha'}}{\dd{\varpi}}\right|_{(\alpha_j,\delta_j,t_i)}\varpi_j + \mu_{\alpha j}\,[t_i - t_0] \\
+    \delta'_i &= \delta_j + \left.\frac{\dd{\delta'}}{\dd{\varpi}}\right|_{(\alpha_j,\delta_j,t_i)}\varpi_j + \mu_{\delta j}\,[t_i - t_0] \\
+    j &= j_i ~,
+\end{align}
+where I have denoted the instantaneous apparent position of the star with primes,
+$(\alpha_j, \delta_j)$ is the fiducial position of the star $j=j_i$ at fiducial time $t_0$,
+the derivatives with respect to parallax are the ``parallactic angle,''
+$\varpi_j$ is the parallax of the star,
+and $(\mu_{\alpha j}, \mu_{\delta j})$ is the proper motion of the star.
+Everything is very safely in the small-angle approximation; typical angles are measured in microarcseconds.
+Note that, because the coordinates on the sky are nontrivial, there is a $\cos\delta$ factor that is different in different conventions.
+Here we are treating $\mu_\alpha$ as exactly the coordinate derivative in the $\alpha$ direction; other conventions are (more) reasonable.\footnote{The coordinates of the Euclidean angular velocity vector, in the convention used here, are $(\mu_\alpha\cos\delta, \mu_\delta)$.}
+
+HOGG: What do the raw data $y_i$ at epoch $i$ look like?
+How are they related to the source and the sky around the source?
+
+If the source is isolated and the instrumentation is well calibrated, the properties of the $y_i$---and I mean all of the properties---must be well predicted by the time $t_i$, the scan angle $\psi_i$, and the parallactic angle at that time and celestial position.
+Being very specific, the relevant features are ... HOGG GET SERIOUS.
+If there are residual hardware and calibration issues, some properties of the $y_i$ (or some aspects of some properties) will also be predictable from the FOV, the focal-plane CCD, and the across-scan position within the CCD.
+We will denote the list of these housekeeping features $x_i$.
+If the source is not isolated, or if the source has structure that isn't point-like (or really isn't circularly symmetric on the sky), then the 
 
 \end{document}
